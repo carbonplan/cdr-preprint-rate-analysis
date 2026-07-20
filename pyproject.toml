@@ -7,8 +7,8 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name = "carbonplan-project"
-description = "CarbonPlan Python project template"
+name = "cdr-preprint-rate-analysis"
+description = "CDR preprint rate analysis"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "CarbonPlan", email = "tech@carbonplan.org"}]
@@ -24,20 +24,15 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-    "carbonplan",
-    "carbonplan[styles]",
-    "carbonplan[data]",
-    "zarr",
-    "intake",
-    "intake-xarray"
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "xarray>=2025.6.1",
 ]
 dynamic = ["version"]
 
 [project.urls]
-repository = "https://github.com/carbonplan/python-project-template"
-
-[tool.setuptools.packages.find]
-include = ["carbonplan_project*"]
+repository = "https://github.com/carbonplan/cdr-preprint-rate-analysis"
 
 [tool.setuptools_scm]
 local_scheme = "node-and-date"
@@ -102,8 +97,15 @@ select = [
 max-complexity = 18
 
 [tool.ruff.isort]
-known-first-party = ["carbonplan-project"]
+known-first-party = ["cdr_preprint_rate_analysis"]
 
 [tool.pytest.ini_options]
 console_output_style = "count"
 addopts = "--cov=./ --cov-report=xml --verbose"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.0",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
