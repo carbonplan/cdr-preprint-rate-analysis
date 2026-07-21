@@ -9,7 +9,7 @@
 
 # cdr-preprint-rate-analysis
 
-Analysis of preprint publication rates in carbon dioxide removal (CDR) research, plus a survey of CDR preprint authors.
+Analysis of preprint publication rates in carbon dioxide removal (CDR) research, plus a survey of CDR preprint authors. Companion data for this repository can be found on Zenodo, DOI: [10.5281/zenodo.21465069](https://doi.org/).
 
 [![CI](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/ci.yml)
 [![lint](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/lint.yml/badge.svg)](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/lint.yml)
