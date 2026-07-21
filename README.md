@@ -7,33 +7,61 @@
 </a>
 </p>
 
-# python-project-template
+# cdr-preprint-rate-analysis
 
-A CarbonPlan template for a developing a Python project
+Analysis of preprint publication rates in carbon dioxide removal (CDR) research, plus a survey of CDR preprint authors.
 
-[![CI](https://github.com/carbonplan/python-project-template/actions/workflows/main.yaml/badge.svg)](https://github.com/carbonplan/python-project-template/actions/workflows/main.yaml)
+[![CI](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/ci.yml)
+[![lint](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/lint.yml/badge.svg)](https://github.com/carbonplan/cdr-preprint-rate-analysis/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-This CarbonPlan repository contains a template for developing a python project. To start, click on the green [Use this template](https://github.com/carbonplan/python-project-template/generate) button in the top right. This will allow you to create a new project using this base template.
+## Contents
 
-## Modifications
+| Path | Description |
+| --- | --- |
+| `notebooks/process-litmap.ipynb` | Processes the literature map dataset into the tidy form used by the plotting notebook. |
+| `notebooks/preprint-rate-plot.ipynb` | Computes and plots CDR preprint rates over time. Consumes the output of `process-litmap`. |
+| `notebooks/survey-quickplot.ipynb` | Summary plots of the CDR author survey responses. |
+| `src/cdr_preprint_rate_analysis/survey.py` | Column shortnames, valid-response dictionaries, and reshaping helpers the survey notebook uses to normalize free-form answers. |
 
-### Updating project name
+Notebook outputs are committed so the figures render on GitHub.
 
-`scripts` and `tests` contain filler .py files. Update/remove these with your project name.
+Shared analysis code lives in the installable `cdr_preprint_rate_analysis` package under `src/`, so notebooks import it the same way regardless of which directory Jupyter was launched from:
 
-### Updating workflows/main.yaml
+```python
+from cdr_preprint_rate_analysis import survey as vr
+```
 
-In the workflows/main.yaml file, the pytest and docker sections of the github actions configuration are currently commented out. If you wish to add them, uncomment them.
+## Getting started
 
-### Updating requirements.txt
+This project uses [uv](https://docs.astral.sh/uv/) for environment and dependency management.
 
-requirements.txt is currently empty. You can populate it with: `pip3 freeze > requirements.txt`
+```bash
+git clone https://github.com/carbonplan/cdr-preprint-rate-analysis
+cd cdr-preprint-rate-analysis
+uv sync
+uv run jupyter lab
+```
+
+`uv sync` creates `.venv` from the committed `uv.lock`, so everyone gets the same resolved dependencies, and installs `cdr_preprint_rate_analysis` in editable mode — edits to `src/` are picked up without reinstalling. To add a dependency, use `uv add <package>` and commit the updated `pyproject.toml` and `uv.lock`.
+
+## Development
+
+Linting and formatting are handled entirely by [ruff](https://docs.astral.sh/ruff/), driven by [prek](https://github.com/j178/prek) — a fast drop-in reimplementation of `pre-commit` in Rust. It reads the same `.pre-commit-config.yaml`, so plain `pre-commit` still works if you prefer it.
+
+```bash
+uv sync                        # dev group installs ruff + prek
+uv run prek install            # install the git hook (runs on every commit)
+uv run prek run --all-files    # run every hook manually
+```
+
+
+CI runs the same hooks in the `lint` workflow, and resolves the environment against Python 3.12, 3.13, and 3.14 in the `CI` workflow.
 
 ## license
 
-All the code in this repository is [MIT](https://choosealicense.com/licenses/mit/)-licensed, but we request that you please provide attribution if reusing any of our digital content (graphics, logo, articles, etc.).
+All the code in this repository is [MIT](https://choosealicense.com/licenses/mit/)-licensed.
 
 ## about us
 
-CarbonPlan is a nonprofit organization that uses data and science for climate action. We aim to improve the transparency and scientific integrity of climate solutions with open data and tools. Find out more at [carbonplan.org](https://carbonplan.org/) or get in touch by [opening an issue](https://github.com/carbonplan/python-project-template/issues/new) or [sending us an email](mailto:hello@carbonplan.org).
+CarbonPlan is a nonprofit organization that uses data and science for climate action. We aim to improve the transparency and scientific integrity of climate solutions with open data and tools. Find out more at [carbonplan.org](https://carbonplan.org/) or get in touch by [opening an issue](https://github.com/carbonplan/cdr-preprint-rate-analysis/issues/new) or [sending us an email](mailto:hello@carbonplan.org).
