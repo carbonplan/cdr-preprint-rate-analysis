@@ -34,7 +34,7 @@ repository = "https://github.com/carbonplan/cdr-preprint-rate-analysis"
 dev = [
     "ipykernel>=6.29",
     "jupyterlab>=4.3",
-    "prek>=0.4.10",
+    "prek>=0.4.11",
     "ruff>=0.15.22",
 ]
 
